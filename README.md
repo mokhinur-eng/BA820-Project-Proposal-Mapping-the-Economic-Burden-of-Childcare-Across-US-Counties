@@ -6,7 +6,7 @@ BA820 Unsupervised Machine Learning, Boston University · Section B1, Team 9 · 
 
 > **Key finding.** Full-time infant care in a childcare center costs more than 7% of household income (the US Department of Health and Human Services affordability benchmark) in **2,881 of 2,885 US counties**. The typical county spends **15.9%**. Counties split into two stable price tiers, coastal and metropolitan versus interior. Families in the high-cost tier pay more in dollars and also give up a larger share of their income: **18.1% versus 14.8%**.
 
-[**Interactive county map and article**](https://claude.ai/artifact/FpMH9DyEhjjWvwe9kiX2Rh#p-childcare) · [Notebook](notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb) · [Figures](figures/)
+[**Interactive county map and article**](https://mokhinur-eng.github.io/#p-childcare) · [Notebook](notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb) · [Figures](figures/)
 
 ---
 
@@ -144,7 +144,7 @@ Figures 1 to 4 in this README were drawn from the same data for the interactive 
 
 Team 9, Section B1: Kara Liao, Li-Hsin Chang, Mokhinur Talibzhanova, Nathan Dai-Yin Leung. The team defined the question and prepared the data together. The final analysis (`notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb`: PCA, clustering, validation and maps) is the individual work of Mokhinur Talibzhanova.
 
-Contact: [mokhinur@bu.edu](mailto:mokhinur@bu.edu) · [Portfolio](https://claude.ai/artifact/FpMH9DyEhjjWvwe9kiX2Rh)
+Contact: [mokhinur@bu.edu](mailto:mokhinur@bu.edu) · [Portfolio](https://mokhinur-eng.github.io/)
 
 ## 9. Citation
 
