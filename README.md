@@ -6,7 +6,7 @@ BA820 Unsupervised Machine Learning, Boston University · Section B1, Team 9 · 
 
 > **Key finding.** Full-time infant care in a childcare center costs more than 7% of household income (the US Department of Health and Human Services affordability benchmark) in **2,881 of 2,885 US counties**. The typical county spends **15.9%**. Counties split into two stable price tiers, coastal and metropolitan versus interior. Families in the high-cost tier pay more in dollars and also give up a larger share of their income: **18.1% versus 14.8%**.
 
-[**Interactive county map and article**](https://claude.ai/artifact/FpMH9DyEhjjWvwe9kiX2Rh#p-childcare) · [Notebook](https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/blob/Mokhinur-Talibzhanova/notebooks/childcare_affordability_clustering.ipynb) · [Figures](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/)
+[**Interactive county map and article**](https://claude.ai/artifact/FpMH9DyEhjjWvwe9kiX2Rh#p-childcare) · [Notebook](notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb) · [Figures](figures/)
 
 ---
 
@@ -37,19 +37,19 @@ The answer matters for public policy. If counties fall into clearly different pr
 
 **Almost no county meets the affordability benchmark.** Half of all counties ask families for 13% to 18% of income; only 4 of 2,885 are below 7%.
 
-![Histogram of infant-care cost as a share of household income across US counties](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig1_burden_distribution.png)
+![Histogram of infant-care cost as a share of household income across US counties](figures/fig1_burden_distribution.png)
 
 **The heaviest burdens are on the coasts, in Colorado mountain counties and in large cities.**
 
-![US county map of infant-care cost as a share of household income](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig2_burden_map.png)
+![US county map of infant-care cost as a share of household income](figures/fig2_burden_map.png)
 
 **Richer counties pay more, but not enough more to offset it.** Price and income are strongly correlated (r = 0.67), but burden is not: the high-cost tier still spends 18.1% of income against 14.8% in the lower-cost tier.
 
-![Scatter plot of infant-care price against median household income, by price tier](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig3_price_vs_income.png)
+![Scatter plot of infant-care price against median household income, by price tier](figures/fig3_price_vs_income.png)
 
 **Prices keep rising.** The typical weekly price of infant center care rose 27% in ten years, from $121 (2008) to $154 (2018), in nominal dollars.
 
-![Line chart of median weekly childcare prices, 2008 to 2018](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig4_price_trend.png)
+![Line chart of median weekly childcare prices, 2008 to 2018](figures/fig4_price_trend.png)
 
 **Two price tiers, confirmed by every validation test.**
 
@@ -63,7 +63,7 @@ The answer matters for public policy. If counties fall into clearly different pr
 
 The higher score under cosine distance means counties differ mainly in the *pattern* of prices across types of care, not only in the overall level.
 
-![Map of the two cost-based clusters](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig5_cost_clusters_map.png)
+![Map of the two cost-based clusters](figures/fig5_cost_clusters_map.png)
 
 ## 3. Data
 
@@ -72,7 +72,7 @@ The higher score under cosine distance means counties differ mainly in the *patt
 | National Database of Childcare Prices, 2008 to 2018 | Median weekly prices for center-based and home-based care by age group, plus county labor-market and demographic indicators (American Community Survey); 34,567 county-years, 61 variables | US Department of Labor, Women's Bureau, via [TidyTuesday 2023-05-09](https://github.com/rfordatascience/tidytuesday/tree/master/data/2023/2023-05-09) (`childcare_costs.csv`, `counties.csv`) | 2026 |
 | US county boundaries | GeoJSON with county FIPS codes, for maps | [Plotly datasets](https://github.com/plotly/datasets) (`geojson-counties-fips.json`) | 2026 |
 
-After removing county-years with incomplete price data, **23,342 county-years** remain for modeling. The notebook downloads the data directly, so no data files need to be stored locally. [`data/county_burden_latest_year.csv`](https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/blob/Mokhinur-Talibzhanova/data/county_burden_latest_year.csv) holds the derived table behind figures 1 to 3 (one row per county, latest available year); see [`data/README.md`](https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/blob/Mokhinur-Talibzhanova/data/README.md) for its columns.
+After removing county-years with incomplete price data, **23,342 county-years** remain for modeling. The notebook downloads the data directly, so no data files need to be stored locally. [`data/county_burden_latest_year.csv`](data/county_burden_latest_year.csv) holds the derived table behind figures 1 to 3 (one row per county, latest available year); see [`data/README.md`](data/README.md) for its columns.
 
 ## 4. Methods
 
@@ -87,32 +87,42 @@ After removing county-years with incomplete price data, **23,342 county-years** 
 | Robustness | Bootstrap stability (adjusted Rand index), repeated random seeds, Euclidean vs cosine distance | Show the result does not depend on one run or one metric |
 | Mapping | GeoPandas choropleth maps of cluster membership | Show where the regimes are |
 
-![Explained variance by principal component](https://raw.githubusercontent.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/Mokhinur-Talibzhanova/figures/fig6_pca_variance.png)
+![Explained variance by principal component](figures/fig6_pca_variance.png)
 
 ## 5. Repository structure
 
-| Where | What |
-|---|---|
-| Branch [`Mokhinur-Talibzhanova`](https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/tree/Mokhinur-Talibzhanova) | **Final analysis** (PCA, clustering, validation, maps), organized into `notebooks/`, `figures/`, `data/` and `archive/` |
-| `Mapping the Economic Burden of Childcare Across US Counties.ipynb` (this branch) | Project proposal |
-| `Team9_Project_M3.ipynb` (this branch) | Milestone 3, team notebook |
-| `Nathan's_…ipynb` (this branch) | Teammate Nathan Dai-Yin Leung's notebooks |
-| `Regulatory Complexity and Approval Dynamics in Drug Development.ipynb` (this branch) | Alternative topic considered at the proposal stage |
-| Other branches | Each teammate's own work |
+```
+├── README.md                     this file
+├── proposal/                     choosing the question
+│   ├── project_proposal.ipynb
+│   └── alternative_topic_drug_development.ipynb       topic considered and not chosen
+├── notebooks/                    analysis
+│   ├── M3_team_analysis.ipynb                           milestone 3, team notebook
+│   ├── M4_final_clustering_mokhinur_talibzhanova.ipynb  ★ final analysis (start here)
+│   ├── M4_nathan_leung.ipynb                            milestone 4, Nathan Dai-Yin Leung
+│   └── childcare_cost_analysis_nathan_leung.ipynb       Nathan Dai-Yin Leung
+├── figures/                      figures used in this README
+├── data/
+│   ├── README.md                 data dictionary for the derived table
+│   └── county_burden_latest_year.csv
+└── requirements.txt              Python packages
+```
+
+Each team member also has a personal branch with their own working files.
 
 ## 6. How to reproduce
 
-1. **Fastest:** open the notebook in Google Colab: [Open in Colab](https://colab.research.google.com/github/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/blob/Mokhinur-Talibzhanova/notebooks/childcare_affordability_clustering.ipynb). It installs the packages it needs and reads the data from the web.
+1. **Fastest:** open the notebook in Google Colab: [Open in Colab](https://colab.research.google.com/github/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/blob/main/notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb). It installs the packages it needs and reads the data from the web.
 2. **Locally:** Python 3.10 or later.
    ```bash
-   git clone -b Mokhinur-Talibzhanova https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties.git
+   git clone https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties.git
    cd BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties
    pip install -r requirements.txt
-   jupyter notebook notebooks/childcare_affordability_clustering.ipynb
+   jupyter notebook notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb
    ```
 3. Run all cells from top to bottom. The full run takes a few minutes; the bootstrap and gap-statistic cells are the slowest. No paths need to be changed.
 
-| Output | Notebook section |
+| Output (final notebook) | Notebook section |
 |---|---|
 | Correlation heatmaps, pair plots | Preprocessing and data cleaning |
 | Elbow and silhouette plots | Clustering on scaled data |
@@ -132,12 +142,12 @@ Figures 1 to 4 in this README were drawn from the same data for the interactive 
 
 ## 8. Team and contribution
 
-Team 9, Section B1: Kara Liao, Li-Hsin Chang, Mokhinur Talibzhanova, Nathan Dai-Yin Leung. The team defined the question and prepared the data together. The final analysis on the `Mokhinur-Talibzhanova` branch (PCA, clustering, validation and maps) is the individual work of Mokhinur Talibzhanova.
+Team 9, Section B1: Kara Liao, Li-Hsin Chang, Mokhinur Talibzhanova, Nathan Dai-Yin Leung. The team defined the question and prepared the data together. The final analysis (`notebooks/M4_final_clustering_mokhinur_talibzhanova.ipynb`: PCA, clustering, validation and maps) is the individual work of Mokhinur Talibzhanova.
 
 Contact: [mokhinur@bu.edu](mailto:mokhinur@bu.edu) · [Portfolio](https://claude.ai/artifact/FpMH9DyEhjjWvwe9kiX2Rh)
 
 ## 9. Citation
 
-> Talibzhanova, M. (2026). *Childcare Affordability Across US Counties: Segmenting Cost Regimes with Unsupervised Learning.* GitHub repository, https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties/tree/Mokhinur-Talibzhanova
+> Talibzhanova, M. (2026). *Childcare Affordability Across US Counties: Segmenting Cost Regimes with Unsupervised Learning.* GitHub repository, https://github.com/mokhinur-eng/BA820-Project-Proposal-Mapping-the-Economic-Burden-of-Childcare-Across-US-Counties
 
 The data remain subject to the terms of their original publishers.
